@@ -41,11 +41,11 @@ function createMockNative(calls, opts = {}) {
     },
     async getVersionName() {
       calls.push(['getVersionName']);
-      return '1.0.28';
+      return '1.0.29';
     },
     async getVersionCode() {
       calls.push(['getVersionCode']);
-      return 28;
+      return 30;
     },
     async setReportingEnabled(enabled) {
       calls.push(['setReportingEnabled', enabled]);
@@ -104,8 +104,8 @@ test('forwards all methods, binds nonce, and verifies sealed packets on Android'
     await Cynopta.stop({ deleteAllData: true });
     assert.equal(await Cynopta.isStarted(), true);
     assert.equal(await Cynopta.isAuthorized(), true);
-    assert.equal(await Cynopta.getVersionName(), '1.0.28');
-    assert.equal(await Cynopta.getVersionCode(), 28);
+    assert.equal(await Cynopta.getVersionName(), '1.0.29');
+    assert.equal(await Cynopta.getVersionCode(), 30);
 
     const license = await Cynopta.getLicenseResult();
     assert.deepEqual(license, {
