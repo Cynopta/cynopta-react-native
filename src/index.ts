@@ -128,7 +128,8 @@ async function decodeSealedResponse(
       ? Math.trunc(safeMap.evaluationLatencyMs)
       : 0;
 
-  if (getPlatformOs() === 'android') {
+  const os = getPlatformOs();
+  if (os === 'android' || os === 'ios') {
     const sealed = safeMap.d;
     if (typeof sealed !== 'string' || sealed.length === 0 || typeof mod.unsealPacket !== 'function') {
       return failClosedEvaluation(
