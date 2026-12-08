@@ -1,6 +1,7 @@
-## Unreleased
+## 1.0.31
 
 * iOS support: Cynopta iOS SDK `1.0.31`, downloaded on `pod install` from `Cynopta/ios-sdk-dist`, with the iOS license read from `assets/cynopta.json`.
+* Cynopta Android SDK dependency stays at `1.0.29`.
 
 ## 1.0.29
 

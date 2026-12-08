@@ -4,7 +4,7 @@ React Native plugin for the **Cynopta SDK** on Android and iOS.
 
 Automatically bundles the native Cynopta SDKs — Android (`com.github.Cynopta:android-sdk-dist`) and iOS ([`Cynopta/ios-sdk-dist`](https://github.com/Cynopta/ios-sdk-dist), downloaded on `pod install`) — and packages your `cynopta.json` license files. **No native Kotlin/Java, Swift, Gradle, Podfile or Xcode edits required.**
 
-> **iOS:** tags up to `v1.0.29` support Android only. iOS needs the first release listed with iOS in the [CHANGELOG](CHANGELOG.md).
+> **iOS:** supported from `v1.0.31`; tags up to `v1.0.29` support Android only.
 
 ## Requirements
 
@@ -15,13 +15,13 @@ Automatically bundles the native Cynopta SDKs — Android (`com.github.Cynopta:a
 
 ### 1. Install the Plugin
 ```bash
-npm install https://github.com/Cynopta/cynopta-react-native.git#v1.0.29
+npm install https://github.com/Cynopta/cynopta-react-native.git#v1.0.31
 ```
 Or in `package.json`:
 ```json
 {
   "dependencies": {
-    "@cynopta/react-native": "https://github.com/Cynopta/cynopta-react-native.git#v1.0.29"
+    "@cynopta/react-native": "https://github.com/Cynopta/cynopta-react-native.git#v1.0.31"
   }
 }
 ```
