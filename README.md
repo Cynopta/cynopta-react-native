@@ -69,7 +69,7 @@ const isReporting = await Cynopta.isReportingEnabled();
 
 ## iOS Details
 
-- **SDK:** Cynopta iOS SDK 1.0.31, from [`Cynopta/ios-sdk-dist`](https://github.com/Cynopta/ios-sdk-dist), checked against a pinned SHA-256.
+- **SDK:** Cynopta iOS SDK 1.0.32, from [`Cynopta/ios-sdk-dist`](https://github.com/Cynopta/ios-sdk-dist), checked against a pinned SHA-256.
 - **Startup:** the SDK starts itself when the app finishes launching, unless `cynopta.json` sets `"autoStart": false` or the app called `Cynopta.stop()` (then it waits for `Cynopta.start()`, across launches), as on Android.
 - **Expo:** works with development builds and `expo prebuild`. Keep `assets/cynopta.json` outside `ios/`, which `prebuild --clean` regenerates. Expo Go can't load native modules.
 - **App Store:** what the SDK reads and sends, the App Privacy answers and a paragraph for App Review's notes are in the ["Privacy and App Review" section](https://github.com/Cynopta/ios-sdk-dist#3-privacy-and-app-review) of `ios-sdk-dist`'s README.
