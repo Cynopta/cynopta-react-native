@@ -10,7 +10,7 @@ package = JSON.parse(File.read(File.join(__dir__, "package.json")))
 # `pod install`, as Android's Gradle build pulls com.github.Cynopta:android-sdk-dist.
 # CYNOPTA_IOS_SDK_PATH=<folder with the four .xcframework folders> uses local builds instead.
 cynopta_ios_sdk_version = "1.0.31"
-cynopta_ios_sdk_sha256 = ""
+cynopta_ios_sdk_sha256 = "1ca9b09ae0df7606b2196cc59f7105cd8a4a909c33162568b6da842c8b5f3c73"
 cynopta_frameworks = ["CynoptaKit", "CynoptaMetricsKit", "CynoptaReportKit", "CynoptaAppKit"]
 
 frameworks_dir = File.join(__dir__, "ios", "Frameworks")
