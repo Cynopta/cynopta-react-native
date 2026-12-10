@@ -63,11 +63,29 @@ tasks.register("syncRootCynoptaJson") {
         File assetsSubdirConfig = new File(rnProjectRoot, "assets/cynopta.json")
         File appAssetsConfig = new File(rootProject.projectDir, "app/src/main/assets/cynopta.json")
 
+        // assets/cynopta.json is the iOS license in an app that supports both platforms: never bundle a file whose
+        // "platform" is ios into Android, where every evaluation would be UNAUTHORIZED_LICENSE.
+        def platformOf = { File file ->
+            try {
+                def parsed = new groovy.json.JsonSlurper().parse(file)
+                return (parsed instanceof Map && parsed.platform != null) ? parsed.platform.toString().trim().toLowerCase() : ""
+            } catch (Exception ignored) {
+                return ""
+            }
+        }
+
         File sourceConfig = null
         if (rootConfig.exists()) {
             sourceConfig = rootConfig
+            if (platformOf(rootConfig) == "ios") {
+                logger.warn("[Cynopta] ${rootConfig} is an iOS license. Put the Android license (for your Android package name) there; the iOS one goes in assets/cynopta.json.")
+            }
         } else if (assetsSubdirConfig.exists()) {
-            sourceConfig = assetsSubdirConfig
+            if (platformOf(assetsSubdirConfig) == "ios") {
+                logger.warn("[Cynopta] No Android license: ${rootConfig} is missing, and ${assetsSubdirConfig} is the iOS license. Download cynopta.json for your Android package name and put it in the project root.")
+            } else {
+                sourceConfig = assetsSubdirConfig
+            }
         }
 
         generatedCynoptaAssetsDir.mkdirs()

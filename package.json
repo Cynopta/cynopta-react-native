@@ -1,6 +1,6 @@
 {
   "name": "@cynopta/react-native",
-  "version": "1.0.29",
+  "version": "1.0.32",
   "description": "React Native plugin for the Cynopta SDK.",
   "main": "lib/commonjs/index.js",
   "module": "lib/module/index.js",
@@ -17,7 +17,9 @@
     "README.md",
     "CHANGELOG.md",
     "!android/build",
-    "!android/.gradle"
+    "!android/.gradle",
+    "!ios/Frameworks",
+    "!ios/License"
   ],
   "scripts": {
     "prepare": "npm run build",
