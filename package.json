@@ -1,6 +1,6 @@
 {
   "name": "@cynopta/react-native",
-  "version": "1.0.31",
+  "version": "1.0.32",
   "description": "React Native plugin for the Cynopta SDK.",
   "main": "lib/commonjs/index.js",
   "module": "lib/module/index.js",
