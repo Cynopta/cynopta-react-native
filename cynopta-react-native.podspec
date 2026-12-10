@@ -67,9 +67,16 @@ else
 end
 
 # The iOS license: assets/cynopta.json in the React Native project (the root cynopta.json is Android's). It ships in
-# CynoptaReactNative.bundle, where the SDK looks for it.
+# CynoptaReactNative.bundle, where the SDK looks for it. A file whose "platform" says another platform (an Android
+# license in assets/) isn't bundled: iOS could only get UNAUTHORIZED_LICENSE from it. Licenses without a "platform"
+# (older downloads) are bundled with a warning. CYNOPTA_REQUIRE_LICENSE=1 makes a missing or wrong license an error.
 license_dir = File.join(__dir__, "ios", "License")
 license_copy = File.join(license_dir, "cynopta.json")
+require_license = ENV["CYNOPTA_REQUIRE_LICENSE"].to_s.strip == "1"
+license_problem = lambda do |message|
+  raise Pod::Informative, message if require_license
+  Pod::UI.warn message
+end
 # The folder above the Podfile's, if it is a JavaScript project.
 project_root = begin
   root = Pod::Config.instance.installation_root.parent
@@ -78,17 +85,38 @@ rescue StandardError
   nil
 end
 license_source = project_root && File.join(project_root.to_s, "assets", "cynopta.json")
+license_where = license_source || "assets/cynopta.json (next to package.json)"
+license_download = "Download cynopta.json for your iOS bundle ID from Cynopta's setup page, put it at #{license_where} " \
+                   "and run pod install again. Until then every trust evaluation is UNAUTHORIZED_LICENSE."
+license_platform = nil
 if license_source && File.file?(license_source)
+  license_platform = begin
+    parsed = JSON.parse(File.read(license_source))
+    parsed.is_a?(Hash) ? parsed["platform"].to_s.strip.downcase : ""
+  rescue JSON::ParserError
+    nil
+  end
+end
+if license_platform.nil?
+  FileUtils.rm_f(license_copy)
+  if license_source && File.file?(license_source)
+    license_problem.call("[Cynopta] #{license_source} isn't valid JSON. #{license_download}")
+  else
+    license_problem.call("[Cynopta] No iOS license at #{license_where}. #{license_download}")
+  end
+elsif !license_platform.empty? && license_platform != "ios"
+  FileUtils.rm_f(license_copy)
+  license_problem.call("[Cynopta] #{license_source} is a license for #{license_platform}, not iOS, so it isn't " \
+                       "bundled. Keep the Android license in the project root, next to package.json. #{license_download}")
+else
+  if license_platform.empty?
+    Pod::UI.warn "[Cynopta] #{license_source} doesn't say which platform it's for. It is bundled as the iOS " \
+                 "license; if it's your Android license, move it to the project root and download the iOS one."
+  end
   FileUtils.mkdir_p(license_dir)
   unless File.exist?(license_copy) && FileUtils.identical?(license_source, license_copy)
     FileUtils.cp(license_source, license_copy)
   end
-else
-  FileUtils.rm_f(license_copy)
-  where = project_root ? File.join(project_root.to_s, "assets", "cynopta.json") : "assets/cynopta.json (next to package.json)"
-  Pod::UI.warn "[Cynopta] No iOS license at #{where}. Download cynopta.json for your iOS bundle ID from Cynopta's " \
-               "setup page, put it there and run pod install again. Until then every trust evaluation is " \
-               "UNAUTHORIZED_LICENSE."
 end
 
 Pod::Spec.new do |s|
@@ -104,7 +132,8 @@ Pod::Spec.new do |s|
 
   s.source_files = "ios/*.{h,m,mm}"
   s.vendored_frameworks = cynopta_frameworks.map { |name| "ios/Frameworks/#{name}.xcframework" }
-  s.resource_bundles = { "CynoptaReactNative" => ["ios/License/cynopta.json"] } if File.exist?(license_copy)
+  # Declared even without a license, so the spec (and its checksum in Podfile.lock) is the same on every machine.
+  s.resource_bundles = { "CynoptaReactNative" => ["ios/License/*.json"] }
 
   if respond_to?(:install_modules_dependencies, true)
     install_modules_dependencies(s)

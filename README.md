@@ -38,14 +38,17 @@ your_rn_app/
 └── App.tsx
 ```
 
-- Keep both files. Android's build uses `assets/cynopta.json` only when the root file is missing, and the iOS license doesn't list your Android package name.
+- Keep both files. The iOS license doesn't list your Android package name, and the Android one doesn't list your iOS bundle ID.
+- Each build checks the file's `"platform"`: Android never bundles an iOS license, and `pod install` doesn't bundle a license made for another platform. Both warn. (Android's build still takes `assets/cynopta.json` when the root file is missing and it isn't an iOS license, as Android-only apps could before.)
 - An Android-only app needs only the root file.
 
 ### 3. iOS: Install the Pods
 ```bash
 cd ios && pod install
 ```
-This downloads the Cynopta iOS SDK and bundles `assets/cynopta.json` into the app. Run `pod install` again whenever you replace `assets/cynopta.json`. If the file is missing, `pod install` warns, and every trust evaluation returns `UNAUTHORIZED_LICENSE`.
+This downloads the Cynopta iOS SDK and bundles `assets/cynopta.json` into the app. Run `pod install` again whenever you replace `assets/cynopta.json`. If the file is missing or made for another platform, `pod install` warns, and every trust evaluation returns `UNAUTHORIZED_LICENSE`.
+
+To make that an error instead (in CI or before a release build), run `CYNOPTA_REQUIRE_LICENSE=1 pod install`.
 
 ---
 
