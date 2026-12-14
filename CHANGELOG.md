@@ -1,3 +1,7 @@
+## 1.0.30
+
+* Updated Cynopta Android SDK dependency to `1.0.30`.
+
 ## 1.0.29
 
 * Updated Cynopta Android SDK dependency to `1.0.29`.
