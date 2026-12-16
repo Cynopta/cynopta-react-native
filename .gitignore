@@ -6,3 +6,5 @@ assets/cynopta.json
 android/build/
 android/.gradle/
 .DS_Store
+ios/Frameworks/
+ios/License/

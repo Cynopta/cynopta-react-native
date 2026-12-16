@@ -217,3 +217,70 @@ test('unsupported non-mobile platforms no-op cleanly', async () => {
     _setNativeModuleForTesting(undefined, undefined);
   }
 });
+
+test('verifies sealed packets on iOS as on Android', async () => {
+  const calls = [];
+  _setNativeModuleForTesting(createMockNative(calls), 'ios');
+  try {
+    const evalAction = await Cynopta.evaluateActionTrust('WIRE_TRANSFER');
+    assert.equal(evalAction.score, 0.92);
+    assert.equal(evalAction.classification, 'VERIFIED_HUMAN');
+    assert.equal(evalAction.deviceRealnessScore, 0.89);
+    assert.equal(evalAction.sessionBotRisk, 0.03);
+    assert.deepEqual(evalAction.reasons, ['CLEAN_SESSION']);
+    assert.equal(evalAction.attestationPayload, 'att-token');
+    assert.equal(evalAction.actionName, 'WIRE_TRANSFER');
+
+    const latest = await Cynopta.getLatestTrustEvaluation();
+    assert.equal(latest.score, 0.88);
+    assert.equal(latest.actionName, 'GET_TRUST_EVALUATION');
+
+    const unsealCalls = calls.filter((c) => c[0] === 'unsealPacket');
+    assert.equal(unsealCalls.length, 2);
+    const evalCall = calls.find((c) => c[0] === 'evaluateActionTrust');
+    assert.equal(unsealCalls[0][1], evalCall[2], 'unsealed with the nonce it was sealed for');
+  } finally {
+    _setNativeModuleForTesting(undefined, undefined);
+  }
+});
+
+test('fails closed on iOS without a packet, with a plain score, or when unsealing fails', async () => {
+  _setNativeModuleForTesting(createMockNative([], { omitPacket: true }), 'ios');
+  try {
+    const res1 = await Cynopta.evaluateActionTrust('WIRE_TRANSFER');
+    assert.equal(res1.score, 0.0);
+    assert.equal(res1.deviceRealnessScore, 0.0);
+    assert.equal(res1.sessionBotRisk, 1.0);
+    assert.equal(res1.classification, 'SESSION_HIJACK_RISK');
+  } finally {
+    _setNativeModuleForTesting(undefined, undefined);
+  }
+
+  const plain = createMockNative([]);
+  plain.evaluateActionTrust = async (actionName) => ({
+    score: 0.99,
+    classification: 'VERIFIED_HUMAN',
+    deviceRealnessScore: 0.99,
+    sessionBotRisk: 0.0,
+    reasons: [],
+    actionName,
+  });
+  _setNativeModuleForTesting(plain, 'ios');
+  try {
+    const res2 = await Cynopta.evaluateActionTrust('LOGIN');
+    assert.equal(res2.score, 0.0);
+    assert.equal(res2.classification, 'SESSION_HIJACK_RISK');
+  } finally {
+    _setNativeModuleForTesting(undefined, undefined);
+  }
+
+  _setNativeModuleForTesting(createMockNative([], { forceUnsealZero: true }), 'ios');
+  try {
+    const res3 = await Cynopta.evaluateActionTrust('CHECKOUT');
+    assert.equal(res3.score, 0.0);
+    assert.equal(res3.sessionBotRisk, 1.0);
+    assert.equal(res3.classification, 'SESSION_HIJACK_RISK');
+  } finally {
+    _setNativeModuleForTesting(undefined, undefined);
+  }
+});
