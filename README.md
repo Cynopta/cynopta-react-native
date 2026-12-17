@@ -15,13 +15,13 @@ Automatically bundles the native Cynopta SDKs — Android (`com.github.Cynopta:a
 
 ### 1. Install the Plugin
 ```bash
-npm install https://github.com/Cynopta/cynopta-react-native.git#v1.0.32
+npm install https://github.com/Cynopta/cynopta-react-native.git#v1.0.33
 ```
 Or in `package.json`:
 ```json
 {
   "dependencies": {
-    "@cynopta/react-native": "https://github.com/Cynopta/cynopta-react-native.git#v1.0.32"
+    "@cynopta/react-native": "https://github.com/Cynopta/cynopta-react-native.git#v1.0.33"
   }
 }
 ```

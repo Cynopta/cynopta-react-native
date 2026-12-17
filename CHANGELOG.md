@@ -1,8 +1,9 @@
-## Unreleased (ios branch)
+## 1.0.33
 
 * iOS: Cynopta iOS SDK `1.0.33`. Fewer false flags on real phones: narrower integrity checks, stronger evidence before
   the farm, rack and power findings, Android's perfect-swipe rule, and AssistiveTouch counted as assistive technology.
   Saved trust history starts again after the update. About 0.08 MB smaller in an app.
+* Cynopta Android SDK dependency stays at `1.0.29`.
 
 ## 1.0.32
 
