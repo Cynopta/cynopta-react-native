@@ -1,3 +1,9 @@
+## Unreleased (ios branch)
+
+* iOS: Cynopta iOS SDK `1.0.33`. Fewer false flags on real phones: narrower integrity checks, stronger evidence before
+  the farm, rack and power findings, Android's perfect-swipe rule, and AssistiveTouch counted as assistive technology.
+  Saved trust history starts again after the update. About 0.08 MB smaller in an app.
+
 ## 1.0.32
 
 * iOS: Cynopta iOS SDK `1.0.32`. Each daily trust report now carries a `ReportID`, the same when it's resent, so
