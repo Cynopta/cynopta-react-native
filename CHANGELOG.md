@@ -1,7 +1,16 @@
+## 1.0.34
+
+* One release for both platforms: Cynopta Android SDK `1.0.30` and Cynopta iOS SDK `1.0.33`. `v1.0.33` has the iOS SDK
+  `1.0.33` with the Android SDK `1.0.29`, and `v1.0.30` has the Android SDK `1.0.30` without iOS. Use `v1.0.34` or later.
+* The package carries the Cynopta SDK License Agreement, version 1.3, as `cynopta-sdk-license-agreement-v1.pdf`.
+* `LICENSE` names Cynopta Inc., the company that grants the license, and this React Native plugin.
+
 ## 1.0.33
 
-* One release for both platforms again: Cynopta Android SDK `1.0.30` and Cynopta iOS SDK `1.0.32`.
-* `v1.0.30` was released from `main` after `v1.0.32` and supports Android only; use `v1.0.33` or later.
+* iOS: Cynopta iOS SDK `1.0.33`. Fewer false flags on real phones: narrower integrity checks, stronger evidence before
+  the farm, rack and power findings, Android's perfect-swipe rule, and AssistiveTouch counted as assistive technology.
+  Saved trust history starts again after the update. About 0.08 MB smaller in an app.
+* Cynopta Android SDK dependency stays at `1.0.29`.
 
 ## 1.0.32
 
