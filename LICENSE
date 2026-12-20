@@ -1,4 +1,7 @@
-Copyright (c) 2026 Cynopta Ltd. All rights reserved.
+Copyright (c) 2026 Cynopta Inc. All rights reserved.
 
-Redistribution and use of this Dart client wrapper in source and binary forms,
+Redistribution and use of this React Native plugin in source and binary forms,
 with or without modification, are permitted for integration with the Cynopta SDK.
+
+The Cynopta SDK itself is licensed under the Cynopta SDK License Agreement at
+https://www.cynopta.com/sdk-license.html, also in cynopta-sdk-license-agreement-v1.pdf.
