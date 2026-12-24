@@ -2,6 +2,12 @@
 
 #import <CynoptaAppKit/CynoptaAppKit-Swift.h>
 
+@interface CynoptaReactNativeIntegrationMarker : NSObject
+@end
+
+@implementation CynoptaReactNativeIntegrationMarker
+@end
+
 /**
  * Minimal React Native native module delegating to the Cynopta iOS SDK's CynoptaReactNativeBridge.
  */

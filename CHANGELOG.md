@@ -1,7 +1,11 @@
+## 1.0.35
+
+* Updated the Cynopta Android SDK to `1.0.31` and the Cynopta iOS SDK to `1.0.34`.
+* SDK reports identify this integration as React Native on both platforms.
+
 ## 1.0.33
 
-* One release for both platforms again: Cynopta Android SDK `1.0.30` and Cynopta iOS SDK `1.0.32`.
-* `v1.0.30` was released from `main` after `v1.0.32` and supports Android only; use `v1.0.33` or later.
+* The published tag uses Cynopta Android SDK `1.0.29` and Cynopta iOS SDK `1.0.33`.
 
 ## 1.0.32
 

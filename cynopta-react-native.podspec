@@ -9,8 +9,8 @@ package = JSON.parse(File.read(File.join(__dir__, "package.json")))
 # pinned by its SHA-256 (the one in that release's Cynopta.podspec). It is downloaded into ios/Frameworks/ on
 # `pod install`, as Android's Gradle build pulls com.github.Cynopta:android-sdk-dist.
 # CYNOPTA_IOS_SDK_PATH=<folder with the four .xcframework folders> uses local builds instead.
-cynopta_ios_sdk_version = "1.0.32"
-cynopta_ios_sdk_sha256 = "ab5a757b4c555d961274dc39d19f84371a8a0d84cdc8a08248ff1e567aa11435"
+cynopta_ios_sdk_version = "1.0.34"
+cynopta_ios_sdk_sha256 = "640e2eedc4446369ed1640d605cb4ac3ae90c61cf3c63d4e3e57c59fc5e2f338"
 cynopta_frameworks = ["CynoptaKit", "CynoptaMetricsKit", "CynoptaReportKit", "CynoptaAppKit"]
 
 frameworks_dir = File.join(__dir__, "ios", "Frameworks")

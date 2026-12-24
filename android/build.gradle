@@ -105,5 +105,5 @@ tasks.matching { it.name.contains("Assets") }.configureEach {
 
 dependencies {
     implementation "com.facebook.react:react-android"
-    api "com.github.Cynopta:android-sdk-dist:1.0.30"
+    api "com.github.Cynopta:android-sdk-dist:1.0.31"
 }
