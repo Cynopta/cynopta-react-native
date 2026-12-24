@@ -6,6 +6,8 @@ Automatically bundles the native Cynopta SDKs — Android (`com.github.Cynopta:a
 
 > **iOS:** supported in `v1.0.31`, `v1.0.32` and from `v1.0.33`; `v1.0.30` and tags up to `v1.0.29` support Android only.
 
+This version uses Cynopta Android SDK `1.0.31` and iOS SDK `1.0.34`. The plugin identifies the integration framework in SDK reports automatically.
+
 ## Requirements
 
 - React Native 0.72 or later.
@@ -15,13 +17,13 @@ Automatically bundles the native Cynopta SDKs — Android (`com.github.Cynopta:a
 
 ### 1. Install the Plugin
 ```bash
-npm install https://github.com/Cynopta/cynopta-react-native.git#v1.0.33
+npm install https://github.com/Cynopta/cynopta-react-native.git#v1.0.35
 ```
 Or in `package.json`:
 ```json
 {
   "dependencies": {
-    "@cynopta/react-native": "https://github.com/Cynopta/cynopta-react-native.git#v1.0.33"
+    "@cynopta/react-native": "https://github.com/Cynopta/cynopta-react-native.git#v1.0.35"
   }
 }
 ```
@@ -72,7 +74,7 @@ const isReporting = await Cynopta.isReportingEnabled();
 
 ## iOS Details
 
-- **SDK:** Cynopta iOS SDK 1.0.33, from [`Cynopta/ios-sdk-dist`](https://github.com/Cynopta/ios-sdk-dist), checked against a pinned SHA-256.
+- **SDK:** Cynopta iOS SDK 1.0.34, from [`Cynopta/ios-sdk-dist`](https://github.com/Cynopta/ios-sdk-dist), checked against a pinned SHA-256.
 - **Startup:** the SDK starts itself when the app finishes launching, unless `cynopta.json` sets `"autoStart": false` or the app called `Cynopta.stop()` (then it waits for `Cynopta.start()`, across launches), as on Android.
 - **Expo:** works with development builds and `expo prebuild`. Keep `assets/cynopta.json` outside `ios/`, which `prebuild --clean` regenerates. Expo Go can't load native modules.
 - **App Store:** what the SDK reads and sends, the App Privacy answers and a paragraph for App Review's notes are in the ["Privacy and App Review" section](https://github.com/Cynopta/ios-sdk-dist#3-privacy-and-app-review) of `ios-sdk-dist`'s README.
