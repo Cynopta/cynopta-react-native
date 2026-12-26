@@ -1,3 +1,7 @@
+## 1.0.36
+
+* Updated the Cynopta Android SDK to `1.0.32` and the Cynopta iOS SDK to `1.0.35`.
+
 ## 1.0.35
 
 * Updated the Cynopta Android SDK to `1.0.31` and the Cynopta iOS SDK to `1.0.34`.
