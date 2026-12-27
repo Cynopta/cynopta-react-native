@@ -14,6 +14,7 @@
     "cynopta-react-native.podspec",
     "react-native.config.js",
     "LICENSE",
+    "cynopta-sdk-license-agreement-v1.pdf",
     "README.md",
     "CHANGELOG.md",
     "!android/build",
